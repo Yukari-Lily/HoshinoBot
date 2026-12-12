@@ -41,7 +41,7 @@ PATTERNS = (
     ("article", re.compile(r"bilibili\.com/read/(?:cv|mobile(?:\?id=|/))(\d+)", re.I)),
     ("audio", re.compile(r"bilibili\.com/audio/au(\d+)", re.I)),
     ("audio_menu", re.compile(r"bilibili\.com/audio/am(\d+)", re.I)),
-    ("short", re.compile(r"(?:b23\.tv|bili(?:22|23|33)\.cn)/(?:\\)?([0-9A-Za-z]+)", re.I)),
+    ("short", re.compile(r"(?:b23\.tv|bili(?:22|23|33|2233)\.cn)/(?:\\)?([0-9A-Za-z]+)", re.I)),
 )
 
 
