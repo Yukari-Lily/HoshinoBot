@@ -7,6 +7,7 @@ from typing import Dict, Iterable, List, Optional, Tuple
 
 import httpx
 
+from .network import create_bili_client
 from .render import render_dynamic_card, stitch_images_vertically
 
 
@@ -683,7 +684,7 @@ async def parse_and_render(
     links = parse_links(content, video_full_url=video_full_url)
     headers = {"User-Agent": USER_AGENT, "Referer": "https://www.bilibili.com/"}
     results = []
-    async with httpx.AsyncClient(timeout=10, headers=headers) as client:
+    async with create_bili_client(headers=headers, timeout=10.0) as client:
         expanded = []
         for link_type, identifier in links:
             if link_type != "short":
